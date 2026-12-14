@@ -1,8 +1,6 @@
 #include "dijkstra.h"
-#include <float.h>
+#include <math.h>
 #include <stdlib.h>
-
-#define INF DBL_MAX
 
 paths_t * dijkstra( graph_t *g, int src ) {
 	paths_t *p = allocate( 1, sizeof *p );
@@ -12,18 +10,18 @@ paths_t * dijkstra( graph_t *g, int src ) {
 	p->size = g->n_vertices;
 	for( int i= 0; i < g->n_vertices; i++ ) {
 		p->prv[i] = -1;
-		p->dst[i] = INF;
+		p->dst[i] = INFINITY;
 	}
 	p->dst[src] = 0.0;
 	while( 1 ) {
 		int cur = 0;
-		double min = INF;
+		double min = INFINITY;
 		for( int i= 0; i < g->n_vertices; i++ )
 			if( !visited[i] && p->dst[i] < min ) {
 				cur= i;
 				min= p->dst[cur];
 			}
-		if( min == INF )
+		if( min == INFINITY )
 			break;
 		visited[cur] = 1;
 		vertex_t *v = g->vertices + cur;
@@ -39,4 +37,10 @@ paths_t * dijkstra( graph_t *g, int src ) {
 	}
 	free( visited );
 	return p;
+}
+
+void paths_free(paths_t *p) {
+	free(p->prv);
+	free(p->dst);
+	free(p);
 }
