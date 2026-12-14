@@ -12,8 +12,8 @@ static void test_graph(int directed)
     rewind(fp);
 
     graph_t g;
-    hashmap_t *map = hashmap_create(0);
-    assert(graph_read(fp, &g, map, directed) == 0);
+    hashmap_t *map = NULL;
+    assert(graph_read(fp, &g, &map, directed) == 0);
     fclose(fp);
 
     assert(g.n_vertices == 5 && g.n_edges == 6);

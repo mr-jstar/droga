@@ -16,7 +16,7 @@ static int vertex_number(graph_t *g, hashmap_t *names, const char *name)
     return i;
 }
 
-int graph_read(FILE *fp, graph_t *g, hashmap_t *names, int directed)
+int graph_read(FILE *fp, graph_t *g, hashmap_t **names, int directed)
 {
     char line[4096], extra;
     long m;
@@ -33,7 +33,8 @@ int graph_read(FILE *fp, graph_t *g, hashmap_t *names, int directed)
         sscanf(end, " %c", &extra) == 1 || (!strchr(line, '\n') && !feof(fp)))
         goto done;
 
-    hashmap_t *edges = hashmap_create( 2*(m+1)+1 );  // m edges => at most m+1 vertices in a connected graph
+		*names = hashmap_create( 2*(m+1)+1 );
+    hashmap_t *edges = hashmap_create( 2*m+1 );  // to check for duplicates in edges' names
     g->edges = allocate(m, sizeof(edge_t));
     g->vertices = allocate(2 * m, sizeof(vertex_t));
     for (int i = 0; i < m; i++) {
@@ -57,8 +58,8 @@ int graph_read(FILE *fp, graph_t *g, hashmap_t *names, int directed)
         hashmap_put(edges, name, i);
         edge_t *e = &g->edges[g->n_edges++];
         e->name = copy_string(name);
-        e->from = vertex_number(g, names, from);
-        e->to = vertex_number(g, names, to);
+        e->from = vertex_number(g, *names, from);
+        e->to = vertex_number(g, *names, to);
         e->weight = weight;
         g->vertices[e->from].n_edges++;
         if (!directed && e->from != e->to)
