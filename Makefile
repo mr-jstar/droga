@@ -13,7 +13,7 @@ test2: test2.o graph.o graphio.o hashmap.o dijkstra.o
 .PHONY: all tests clean
 
 clean:
-	rm  test1 test2 *.o
+	-rm  test1 test2 *.o
 
 dijkstra.o: dijkstra.c dijkstra.h graph.h
 graph.o: graph.c graph.h
