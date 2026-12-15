@@ -16,7 +16,7 @@ int output_paths(FILE *fp, const graph_t *g, const int start, const int target,
 {
     edge_t **path = allocate(g->n_vertices, sizeof(edge_t *));
     for (int v = 0; v < g->n_vertices; v++) {
-        if (target != -1 && v != target)
+        if (v == start || (target != -1 && v != target))
             continue;
         fprintf(fp, "%s %s ", g->vertices[start].name, g->vertices[v].name);
         if (isinf(p->dst[v])) {

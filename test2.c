@@ -12,14 +12,12 @@ static void test_graph(int directed)
     rewind(fp);
 
     graph_t g;
-    hashmap_t *map = NULL;
-    assert(graph_read(fp, &g, &map, directed) == 0);
+    assert(graph_read(fp, &g, directed) == 0);
     fclose(fp);
 
     assert(g.n_vertices == 5 && g.n_edges == 6);
-    assert(hashmap_get(map, "A") == 0 && hashmap_get(map, "E") == 4);
-    assert(hashmap_get(map, "X") == -1);
-    hashmap_free(map);
+    assert(hashmap_get(g.names, "A") == 0 && hashmap_get(g.names, "E") == 4);
+    assert(hashmap_get(g.names, "X") == -1);
 
     paths_t *p = dijkstra(&g, 0);
 

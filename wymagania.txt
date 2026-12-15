@@ -1,0 +1,164 @@
+SPECYFIKACJA WYMAGAŃ – SHORTESTPATH
+
+1. CEL PROGRAMU
+
+Program służy do wyznaczania najkrótszych dróg w ważonym grafie:
+– pomiędzy dwoma wskazanymi wierzchołkami;
+– od wskazanego wierzchołka do wszystkich wierzchołków grafu.
+Długość drogi jest sumą wag jej krawędzi.
+
+2. WYMAGANIA FUNKCJONALNE
+
+WF01. Wczytywanie grafu
+Program odczytuje graf z pliku tekstowego. Pierwszy wiersz zawiera
+nieujemną całkowitą liczbę krawędzi m. Kolejne m wierszy mają format:
+
+<nazwa_krawędzi> <v1> <v2> <waga>
+
+Nazwy są niepustymi ciągami znaków bez białych znaków. Nazwy krawędzi
+są unikatowe. Wagi są skończonymi, nieujemnymi liczbami rzeczywistymi
+(z kropką dziesiętną). Zbiór wierzchołków wynika z końców krawędzi.
+Format nie pozwala na reprezentowanie izolowanych wierzchołków.
+
+Przykładowy plik - graph.txt:
+7
+e1 A B 4
+e2 A C 2
+e3 C B 1
+e4 B D 5
+e5 C D 8
+e6 C E 10
+e7 D E 2
+
+WF02. Walidacja danych
+Program sprawdza możliwość odczytu danych, poprawność składni,
+zgodność liczby rekordów z deklaracją, unikatowość nazw krawędzi
+oraz poprawność wag. Odrzuca niepoprawne dane i zgłasza przyczynę błędu.
+
+WF03. Rodzaj grafu
+Program obsługuje grafy skierowane i nieskierowane. W grafie skierowanym
+krawędź prowadzi od v1 do v2, w nieskierowanym – w obu kierunkach.
+Domyślnie graf jest nieskierowany.
+
+WF04. Najkrótsza droga pomiędzy dwoma wierzchołkami
+Program wyznacza minimalną długość drogi od startu do celu oraz
+uporządkowaną sekwencję nazw krawędzi tworzących tę drogę.
+
+WF05. Najkrótsze drogi od jednego wierzchołka
+Jeżeli nie podano celu, program wyznacza długość i przebieg najkrótszej
+drogi od startu do każdego wierzchołka, włącznie ze startowym.
+
+WF06. Przypadki szczególne
+Program obsługuje grafy niespójne, cykle, krawędzie równoległe, pętle
+własne oraz wagi zerowe. Przy wielu drogach o minimalnej długości
+wystarczy zwrócić jedną z nich. Droga od wierzchołka do siebie ma
+wagę 0 i pustą sekwencję krawędzi. Brak drogi oznacza się jako INF.
+Wskazanie nieistniejącego wierzchołka jest błędem argumentów danych.
+
+WF07. Interfejs wiersza poleceń
+Składnia:
+
+droga [opcje] plik_z_grafem start [cel]
+
+ plik_z_grafem      plik grafu; znak - oznacza standardowe wejście
+ start              wierzchołek początkowy
+ Cel                opcjonalny wierzchołek końcowy
+ -d, --directed     graf skierowany
+ -u, --undirected   graf nieskierowany (domyślnie)
+ -o, --output FILE  zapis wyników do pliku FILE
+ -v, --verbose      dodatkowe informacje diagnostyczne o grafie i obliczeniach
+ -h, --help         pomoc (bez wymagania argumentów pozycyjnych)
+
+Opcje -d i -u wzajemnie się wykluczają. Program nie wyświetla menu
+ani nie oczekuje na interaktywne wprowadzanie danych lub potwierdzenia.
+
+WF08. Format wyników
+Każda droga jest reprezentowana przez jeden wiersz:
+
+<start> <cel> <odległość> [krawędź_1 krawędź_2 ...]
+
+Nazwy krawędzi występują w kolejności ich pokonywania. W trybie wszystkich
+dróg każdy wierzchołek docelowy występuje dokładnie raz. Kolejność wierszy
+nie jest narzucona. Dla drogi nieistniejącej i drogi pustej nie podaje się
+nazw krawędzi. Przykład:
+
+droga graph.txt A E
+A E 10 e2 e3 e4 e7
+
+droga graph.txt A
+A A 0
+A B 3 e2 e3
+A C 2 e2
+A D 8 e2 e3 e4
+A E 10 e2 e3 e4 e7
+
+Przykład wyniku dla nieosiągalnego wierzchołka F:
+A F INF
+
+WF09. Strumienie wejścia i wyjścia
+stdin: graf, gdy plik_z_grafem jest równy -.
+stdout: wyłącznie wyniki obliczeń (lub pomoc przy --help).
+stderr: błędy, ostrzeżenia i informacje diagnostyczne.
+Opcja -o przekierowuje wyniki do wskazanego pliku zamiast stdout.
+
+Przykłady:
+droga -d graph.txt A
+droga -o results.txt graph.txt A E
+droga graph.txt A > results.txt
+Droga graph.txt A 2> errors.log
+cat graph.txt | droga - A E
+
+WF10. Kody zakończenia
+0 – poprawne wykonanie lub wyświetlenie pomocy;
+1 – niepoprawne argumenty wywołania;
+2 – błąd odczytu danych wejściowych;
+3 – niepoprawny format lub zawartość grafu;
+4 – nieistniejący wierzchołek;
+5 – błąd zapisu wyników.
+Brak drogi jest poprawnym wynikiem obliczeń, a nie błędem wykonania.
+
+3. WYMAGANIA NIEFUNKCJONALNE
+
+WN01. Wydajność
+Program powinien efektywnie przetwarzać duże grafy, w szczególności
+rzadkie. Nie określono liczbowych limitów czasu ani pamięci.
+
+WN02. Poprawność i niezawodność
+Program powinien zwracać poprawne wyniki z uwzględnieniem dokładności
+arytmetyki zmiennoprzecinkowej. Nie może mylić przepełnienia arytmetycznego
+z brakiem drogi. Błędy powinny być obsługiwane w kontrolowany sposób.
+
+WN03. Przenośność i interoperacyjność
+Program powinien nadawać się do uruchamiania w środowisku Unix/Linux, Windows
+oraz macOS, współpracować z potokami i przekierowaniami powłoki.
+Format wejścia i wyjścia powinien być niezależny od ustawień regionalnych.
+
+WN04. Automatyzacja testów
+Program powinien umożliwiać automatyczne testowanie bez udziału użytkownika.
+Format wyników i kody zakończenia powinny być stabilne i udokumentowane.
+
+WN05. Czytelność
+Kod powinien mieć czytelną strukturę, rozdzielającą odczyt danych,
+reprezentację grafu, obliczenia i obsługę interfejsu CLI.
+
+WN06. Narzędzia
+Program należy zaimplementować w języku C, wykorzystując tylko standardowe biblioteki.
+Do budowy należy wykorzystać program make.
+
+4. WSKAZÓWKI IMPLEMENTACYJNE (NIEWIĄŻĄCE)
+
+– Zastosować algorytm Dijkstry, ponieważ wagi są nieujemne.
+– Wykorzystać listy sąsiedztwa zamiast macierzy sąsiedztwa dla grafów rzadkich.
+– Przypisać nazwom wierzchołków indeksy całkowite, np. za pomocą mapy.
+– Wykorzystać kolejkę priorytetową, np. kopiec binarny.
+– Przechowywać odległości i krawędzie poprzedzające, aby odtworzyć drogę;
+  same poprzedniki wierzchołków nie wystarczą przy krawędziach równoległych.
+– W trybie wszystkich dróg wykonać jedno uruchomienie algorytmu Dijkstry,
+  a nie osobne obliczenia dla każdego wierzchołka docelowego.
+– W trybie pojedynczej drogi można zakończyć algorytm po ustaleniu
+  ostatecznej odległości do wierzchołka docelowego.
+– Dla kopca binarnego z aktualizacją priorytetów typowa złożoność obliczeń
+  wynosi O((|V|+|E|) log |V|), a pamięci O(|V|+|E|). Koszt odtworzenia
+  i wypisania wszystkich dróg należy uwzględnić oddzielnie.
+– Przygotować testy obejmujące grafy skierowane, nieskierowane, niespójne,
+  krawędzie równoległe, wagi zerowe, błędne dane i nieznane wierzchołki.

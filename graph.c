@@ -27,6 +27,7 @@ void graph_free(graph_t *g)
     }
     for (int i = 0; i < g->n_edges; i++)
         free(g->edges[i].name);
+		free(g->names);
     free(g->vertices);
     free(g->edges);
     *g = (graph_t){0};

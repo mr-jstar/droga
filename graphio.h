@@ -3,8 +3,7 @@
 
 #include <stdio.h>
 #include "graph.h"
-#include "hashmap.h"
 
-int graph_read(FILE *fp, graph_t *g, hashmap_t **names, int directed);
+int graph_read(FILE *fp, graph_t *g, int directed);
 
 #endif

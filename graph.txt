@@ -1,0 +1,8 @@
+7
+e1 A B 4
+e2 A C 2
+e3 C B 1
+e4 B D 5
+e5 C D 8
+e6 C E 10
+e7 D E 2
