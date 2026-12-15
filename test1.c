@@ -10,7 +10,7 @@ int main( int argc, char **argv ) {
 	edge_t * s3[] = { e+4, e+5 };
 	edge_t * s4[] = { e+2, e+3, e+5 };
 	vertex_t v[] = {{ "A", s0, 2 }, { "B", s1, 2 }, {"C", s2, 3 }, {"D", s3, 2} , {"E", s4, 3}};
-	graph_t g = { v, 5, e, 6 };
+	graph_t g = { v, 5, NULL, e, 6 };
 
 	paths_t *p = dijkstra( &g, argc > 1 ? atoi(argv[1]) : 0 );
 

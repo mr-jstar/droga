@@ -16,6 +16,7 @@ tests: test1 test2 test3
 	./test3
 
 test1: test1.o dijkstra.o graph.o test1.reference
+	$(CC) $(CFLAGS) -o $@ $(filter %.o,$^)
 
 test2: test2.o graph.o graphio.o hashmap.o dijkstra.o
 	$(CC) $(CFLAGS) -o $@ $^
@@ -26,7 +27,7 @@ test3: test3.o graph.o graphio.o hashmap.o dijkstra.o output.o
 .PHONY: all tests clean
 
 clean:
-	-rm  test1 test2 test3 *.o
+	-rm  test1 test2 test3 droga *.o
 
 dijkstra.o: dijkstra.c dijkstra.h graph.h
 graph.o: graph.c graph.h
